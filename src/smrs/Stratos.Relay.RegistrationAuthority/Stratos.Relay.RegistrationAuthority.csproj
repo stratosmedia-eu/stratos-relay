@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    The registration authority of the relays (SMRS-03, AGPL-3.0-only like the relay, D-01 and D-23): the only stateful part of
+    connection help. It verifies a server owner's e-mail, issues and renews the servers' certificates, revokes them, and signs the
+    revocation list and the federation allowlist the relay nodes check offline. Headless: HTTPS API and a command line (D-32).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\sms\Stratos.Core\Stratos.Core.csproj" />
+    <ProjectReference Include="..\..\sms\Stratos.Core.Database\Stratos.Core.Database.csproj" />
+    <ProjectReference Include="..\..\sms\Stratos.Database.Postgres\Stratos.Database.Postgres.csproj" />
+    <ProjectReference Include="..\..\sms\Stratos.Database.Sqlite\Stratos.Database.Sqlite.csproj" />
+    <ProjectReference Include="..\..\shared\Stratos.Relay.Protocol\Stratos.Relay.Protocol.csproj" />
+  </ItemGroup>
+
+  <!-- Forward-only migrations per provider, NNNN_description.sql, same numbers and names in both (api-conventions.md). -->
+  <ItemGroup>
+    <EmbeddedResource Include="migrations\**\*.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Stratos.Relay.Tests" />
+  </ItemGroup>
+
+</Project>

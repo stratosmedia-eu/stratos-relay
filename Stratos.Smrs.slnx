@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/sms/">
+    <Project Path="src/sms/Stratos.Core/Stratos.Core.csproj" />
+    <Project Path="src/sms/Stratos.Core.Database/Stratos.Core.Database.csproj" />
+    <Project Path="src/sms/Stratos.Database.Postgres/Stratos.Database.Postgres.csproj" />
+    <Project Path="src/sms/Stratos.Database.Sqlite/Stratos.Database.Sqlite.csproj" />
+  </Folder>
+  <Folder Name="/src/shared/">
+    <Project Path="src/shared/Stratos.Plugin.Abstractions/Stratos.Plugin.Abstractions.csproj" />
+    <Project Path="src/shared/Stratos.Relay.Protocol/Stratos.Relay.Protocol.csproj" />
+    <Project Path="src/shared/Stratos.Sdk/Stratos.Sdk.csproj" />
+  </Folder>
+  <Folder Name="/src/smrs/">
+    <Project Path="src/smrs/Stratos.Relay.RegistrationAuthority/Stratos.Relay.RegistrationAuthority.csproj" />
+    <Project Path="src/smrs/Stratos.Relay/Stratos.Relay.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/shared/">
+    <Project Path="tests/shared/Stratos.Relay.Protocol.Tests/Stratos.Relay.Protocol.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/smrs/">
+    <Project Path="tests/smrs/Stratos.Relay.Tests/Stratos.Relay.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Testcontainers" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\smrs\Stratos.Relay\Stratos.Relay.csproj" />
+    <ProjectReference Include="..\..\..\src\smrs\Stratos.Relay.RegistrationAuthority\Stratos.Relay.RegistrationAuthority.csproj" />
+  </ItemGroup>
+
+</Project>
