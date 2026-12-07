@@ -1,0 +1,42 @@
+version: 3
+inheritance: true
+language: en-GB
+
+fun:
+  tone_instructions: "Be concise and specific. Plain English. Point to the line and say what breaks."
+
+reviews:
+  behavior:
+    profile: assertive
+    path_filters:
+      - "!**/bin/**"
+      - "!**/obj/**"
+    security_risk_instructions: >
+      Federated relay: OpenID Connect identity for Stratos IDs and connection help (STUN, hole-punch
+      signalling). Flag: anything that lets an official relay carry media; weaker token signing or
+      validation (Ed25519/EdDSA, issuer, audience, expiry); sensitive fields stored unencrypted;
+      personal data or IP addresses logged or kept longer than abuse limits need; SQL not parameterised
+      with Dapper; federation requests accepted without verifying the peer relay's signature; missing
+      rate limits on sign-in and signalling endpoints.
+    merge_risk_instructions: >
+      The relay protocol package (src/shared/Stratos.Relay.Protocol) is MIT and a contract between
+      relays and servers: it must not reference AGPL or GPL projects or contain adapted upstream code,
+      and a change that older relays or servers cannot read is high risk. Database migrations are
+      forward-only and exist for both SQLite and PostgreSQL with the same number and name. The server
+      projects under src/sms are shared with stratos-server; changes there should match it.
+    status:
+      progress_updates: true
+      fail_on_error: false
+  auto_review:
+    enabled: true
+    drafts: false
+    incremental_review: true
+  output:
+    review_details: false
+    chat:
+      allow_non_org_members: false
+    metadata:
+      labels:
+        mode: off
+      reviewers:
+        mode: off
